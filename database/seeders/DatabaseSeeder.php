@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(ScholarshipSeeder::class);
+        // Scholarships are not seeded. The catalogue is filled from the national
+        // portal with `php artisan scholarships:sync`, so a fresh migrate leaves
+        // the table empty and every row on the site has a real source.
     }
 }

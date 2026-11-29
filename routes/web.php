@@ -5,6 +5,7 @@ use App\Http\Controllers\Account\ProfileDocumentsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavoriteScholarshipController;
 use App\Http\Controllers\Onboarding\OnboardingController;
+use App\Http\Controllers\SavedScholarshipController;
 use App\Http\Controllers\WelcomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,7 @@ Route::get('/', WelcomeController::class)->name('home');
 
 Route::middleware(['auth', 'verified', 'onboarded'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::get('tersimpan', SavedScholarshipController::class)->name('scholarships.saved');
     Route::get('onboarding/selesai', [OnboardingController::class, 'done'])->name('onboarding.done');
 
     Route::post('beasiswa/{scholarship}/simpan', [FavoriteScholarshipController::class, 'store'])->name('scholarships.save');
