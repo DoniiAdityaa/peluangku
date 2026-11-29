@@ -30,11 +30,13 @@ export function deadlineLabel(daysLeft: number): {
     tone: 'urgent' | 'soon' | 'normal';
 } {
     const text =
-        daysLeft <= 0
-            ? 'Tutup hari ini'
-            : daysLeft === 1
-              ? 'Tutup besok'
-              : `Tutup ${daysLeft} hari lagi`;
+        daysLeft < 0
+            ? 'Sudah tutup'
+            : daysLeft === 0
+              ? 'Tutup hari ini'
+              : daysLeft === 1
+                ? 'Tutup besok'
+                : `Tutup ${daysLeft} hari lagi`;
 
     if (daysLeft < 3) {
         return { text, className: 'text-danger-ink', tone: 'urgent' };
@@ -287,6 +289,10 @@ function matchTier(score: number): { label: string; tone: Tone } {
 
 /** Status of the registration window, from the days left. */
 function statusOf(daysLeft: number): { label: string; tone: Tone } {
+    if (daysLeft < 0) {
+        return { label: 'Sudah tutup', tone: 'red' };
+    }
+
     if (daysLeft < 3) {
         return { label: 'Segera tutup', tone: 'red' };
     }
@@ -327,11 +333,13 @@ export default function ScholarshipCard({
     const status = statusOf(scholarship.daysLeft);
     const tier = matchTier(scholarship.score);
     const daysLeft =
-        scholarship.daysLeft <= 0
-            ? 'Hari ini'
-            : scholarship.daysLeft === 1
-              ? 'Besok'
-              : `${scholarship.daysLeft} hari lagi`;
+        scholarship.daysLeft < 0
+            ? 'Ditutup'
+            : scholarship.daysLeft === 0
+              ? 'Hari ini'
+              : scholarship.daysLeft === 1
+                ? 'Besok'
+                : `${scholarship.daysLeft} hari lagi`;
 
     return (
         <article
