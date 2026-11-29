@@ -150,13 +150,7 @@ composer setup
 
 Perintah ini memasang dependensi PHP dan frontend, membuat application key, menjalankan migrasi, serta membangun aset frontend. Pastikan konfigurasi database sudah benar sebelum menjalankannya.
 
-Untuk mengisi data contoh beasiswa pada lingkungan lokal:
-
-```bash
-php artisan db:seed --class=ScholarshipSeeder
-```
-
-Seeder menggunakan nama program dan tautan penyelenggara sebagai ilustrasi, tetapi **persyaratan serta deadline-nya adalah data demo**. Menjalankan ulang seeder memperbarui entri contoh tersebut. Jangan gunakan seeder ini untuk mengisi data produksi.
+Setelah migrasi, tabel `scholarships` **kosong**. Tidak ada data contoh yang di-seed, sehingga setiap baris yang tampil di situs bisa ditelusuri ke sumber aslinya. Isi katalognya di langkah berikutnya.
 
 ### 4a. Tarik data beasiswa asli
 
