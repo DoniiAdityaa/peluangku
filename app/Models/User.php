@@ -36,6 +36,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string|null $cv_path
  * @property string|null $transkrip_path
  * @property Carbon|null $onboarded_at
+ * @property string|null $calendar_token
  */
 #[Fillable([
     'name', 'email', 'password', 'domisili', 'kampus', 'jurusan', 'pendidikan_terakhir',
@@ -43,7 +44,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
     'sertifikat_bahasa', 'skor_bahasa', 'jenjang_tujuan', 'lokasi_tujuan', 'jenis_pendanaan',
     'penghasilan_ortu', 'cv_path', 'cv_name', 'transkrip_path', 'onboarding_method', 'onboarded_at',
 ])]
-#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'cv_path', 'transkrip_path'])]
+#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'cv_path', 'transkrip_path', 'calendar_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */

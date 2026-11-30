@@ -4,10 +4,9 @@ import BrandLogo from '@/components/brand-logo';
 import {
     ArrowRight,
     Bookmark,
+    CalendarDays,
     ChevronsUpDown,
-    ClipboardCheck,
     House,
-    Search,
     Settings,
     UserRound,
     BadgeCheck,
@@ -48,7 +47,7 @@ import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { cn } from '@/lib/utils';
-import { dashboard, logout } from '@/routes';
+import { calendar, dashboard, logout } from '@/routes';
 import { profile as accountProfile } from '@/routes/account';
 import { index as onboardingIndex } from '@/routes/onboarding';
 import { edit as settings } from '@/routes/profile';
@@ -63,9 +62,8 @@ type Item = {
 
 const menu: Item[] = [
     { title: 'Beranda', icon: House, href: dashboard() },
-    { title: 'Cari Beasiswa', icon: Search },
     { title: 'Tersimpan', icon: Bookmark, href: savedScholarships() },
-    { title: 'Lamaran Saya', icon: ClipboardCheck },
+    { title: 'Kalender', icon: CalendarDays, href: calendar() },
 ];
 
 /**

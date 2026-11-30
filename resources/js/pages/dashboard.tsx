@@ -207,11 +207,8 @@ function SearchBar({
                     onChange(event.target.value);
                 }}
                 placeholder="Cari beasiswa atau penyelenggara"
-                className="h-12 w-full rounded-control border border-border/70 bg-card pr-14 pl-11 text-sm shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/15"
+                className="h-12 w-full rounded-control border border-border/70 bg-card pr-4 pl-11 text-sm shadow-card outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/15"
             />
-            <kbd className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 rounded-md border border-border/70 bg-muted px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground sm:block">
-                ⌘K
-            </kbd>
         </label>
     );
 }

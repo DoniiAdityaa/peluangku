@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Account\CertificateController;
 use App\Http\Controllers\Account\ProfileDocumentsController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\CalendarFeedController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavoriteScholarshipController;
 use App\Http\Controllers\Onboarding\OnboardingController;
@@ -11,9 +13,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', WelcomeController::class)->name('home');
 
+// Calendar apps fetch this without a session; the token in the link is the key.
+Route::get('kalender/langganan/{token}.ics', [CalendarFeedController::class, 'show'])
+    ->where('token', '[A-Za-z0-9]{40}')
+    ->middleware('throttle:60,1')
+    ->name('calendar.feed');
+
 Route::middleware(['auth', 'verified', 'onboarded'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::get('tersimpan', SavedScholarshipController::class)->name('scholarships.saved');
+    Route::get('kalender', CalendarController::class)->name('calendar');
+    Route::post('kalender/sinkron', [CalendarFeedController::class, 'enable'])->name('calendar.sync.enable');
+    Route::post('kalender/sinkron/baru', [CalendarFeedController::class, 'reset'])->name('calendar.sync.reset');
+    Route::delete('kalender/sinkron', [CalendarFeedController::class, 'disable'])->name('calendar.sync.disable');
     Route::get('onboarding/selesai', [OnboardingController::class, 'done'])->name('onboarding.done');
 
     Route::post('beasiswa/{scholarship}/simpan', [FavoriteScholarshipController::class, 'store'])->name('scholarships.save');
